@@ -1,5 +1,5 @@
 // components/lobby/JoinLobby.tsx
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useGameStore } from '../../stores/gameStore';
 
 export const JoinLobby: React.FC = () => {

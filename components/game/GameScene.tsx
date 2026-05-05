@@ -4,7 +4,6 @@ import { Canvas } from '@react-three/fiber';
 import { EffectComposer, Bloom, Vignette, DepthOfField } from '@react-three/postprocessing';
 import { CameraShake } from '@react-three/drei';
 import { AnimationController } from './AnimationController';
-import { useGameStore } from '../../stores/gameStore';
 
 export const GameScene = () => {
   const revolverRef = useRef(null);

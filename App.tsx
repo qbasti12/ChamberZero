@@ -19,9 +19,7 @@ const GameContainer = () => {
     phase, 
     role, 
     setRole, 
-    connectionStatus, 
     opponentId,
-    setPeerId
   } = useGameStore();
   
   const { sendMessage, connectToPeer } = usePeer();

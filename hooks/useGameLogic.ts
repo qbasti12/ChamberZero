@@ -5,7 +5,6 @@ import { GamePhase, GameMessage, Outcome, PlayerRole } from '../types/game.types
 
 export const useGameLogic = (sendMessage: (msg: GameMessage) => void) => {
   const {
-    phase,
     role,
     currentTurn,
     totalChambers,
@@ -22,14 +21,13 @@ export const useGameLogic = (sendMessage: (msg: GameMessage) => void) => {
 
   const initializeChamber = useCallback(() => {
     const total = totalChambers;
-    const bullets = bulletCount;
     const chambers: Outcome[] = new Array(total).fill('empty');
     
     // Randomly place bullet
     const bulletIndex = Math.floor(Math.random() * total);
     chambers[bulletIndex] = 'bullet';
     chamberRef.current = chambers;
-  }, [totalChambers, bulletCount]);
+  }, [totalChambers]);
 
   const spinChamber = useCallback(() => {
     for (let i = chamberRef.current.length - 1; i > 0; i--) {

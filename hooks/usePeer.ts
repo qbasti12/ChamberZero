@@ -2,7 +2,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import Peer, { DataConnection } from 'peerjs';
 import { useGameStore } from '../stores/gameStore';
-import { GameMessage, PlayerRole } from '../types/game.types';
+import { GameMessage } from '../types/game.types';
 
 export const usePeer = () => {
   const {
@@ -10,7 +10,6 @@ export const usePeer = () => {
     setOpponentId,
     setConnectionStatus,
     setErrorMessage,
-    role,
     opponentId,
   } = useGameStore();
 
@@ -61,7 +60,7 @@ export const usePeer = () => {
     setConnectionStatus('connecting');
     const conn = peerRef.current.connect(id);
     setupConnection(conn);
-  }, [setConnectionStatus, setupConnection]);
+  }, [setConnectionStatus, setupConnection, opponentId]);
 
   useEffect(() => {
     const peer = new Peer();
@@ -90,7 +89,7 @@ export const usePeer = () => {
     return () => {
       peer.destroy();
     };
-  }, [handleData, setConnectionStatus, setErrorMessage, setPeerId, setOpponentId]);
+  }, [setConnectionStatus, setErrorMessage, setPeerId, setupConnection]);
 
   return { sendMessage, connectToPeer };
 };

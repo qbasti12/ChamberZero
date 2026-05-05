@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const GameHUD: React.FC<Props> = ({ onAction }) => {
-  const { phase, currentTurn, role, roundsSurvived, connectionStatus } = useGameStore();
+  const { phase, roundsSurvived, connectionStatus } = useGameStore();
 
   const isMyTurn = phase === GamePhase.PLAYER_TURN;
 

@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const HostLobby: React.FC<Props> = ({ onStart }) => {
-  const { connectionStatus, opponentId } = useGameStore();
+  const { opponentId } = useGameStore();
 
   return (
     <div className="flex flex-col items-center justify-center space-y-12">

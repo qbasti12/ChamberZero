@@ -2,8 +2,8 @@
 import React, { forwardRef } from 'react';
 import { animated } from '@react-spring/three';
 
-export const Table = forwardRef<any, any>((props, ref) => {
-  const { opponentSpring, playerSpring } = props;
+export const Table = forwardRef<any, any>((props) => {
+  const { opponentSpring } = props;
 
   return (
     <group>
